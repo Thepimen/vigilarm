@@ -7,6 +7,8 @@ fase_actual: Fase 2 completada
 
 # VigilARM — Mini-SIEM Doméstico Híbrido (*Local-First*)
 
+![VigilARM Banner](assets/vigilarm-banner.jpg)
+
 > [!IMPORTANT] Objetivo del TFG
 > Construir un **Mini-SIEM doméstico híbrido (físico + digital)**, 100 % privado, sin nube ni cuotas mensuales y de coste casi nulo, reutilizando un **Xiaomi Mi A1 (2017)** como servidor autónomo Linux ARM64 con batería integrada a modo de SAI, conectado a sensores/actuadores físicos con **Arduino** y gobernado por un backend ultrarrápido en **Rust** con interfaz **HUD táctico 2D/isométrico**.
 
