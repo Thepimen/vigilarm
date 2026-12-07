@@ -1,0 +1,31 @@
+[Unit]
+Description=Mini-SIEM Hybrid Physical+Digital Security Backend (Rust)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=minisiem
+Group=minisiem
+SupplementaryGroups=dialout
+StateDirectory=mini-siem
+Environment=SIEM_BIND_ADDR=0.0.0.0:8080
+Environment=SIEM_DATABASE_URL=sqlite:///var/lib/mini-siem/siem.db
+Environment=RUST_LOG=mini_siem=info,tower_http=info
+ExecStart=/usr/local/bin/mini-siem
+Restart=always
+RestartSec=3
+
+# Least-privilege cybersecurity hardening (raw sockets without running as root)
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/mini-siem
+MemoryMax=64M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

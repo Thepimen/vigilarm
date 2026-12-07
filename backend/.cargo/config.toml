@@ -1,0 +1,8 @@
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+ar = "aarch64-musl-ar"
+rustflags = ["-C", "target-feature=+crt-static", "-C", "linker-flavor=ld.lld"]
+
+[env]
+CC_aarch64_unknown_linux_musl = "aarch64-musl-cc"
+AR_aarch64_unknown_linux_musl = "aarch64-musl-ar"

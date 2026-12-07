@@ -1,0 +1,6 @@
+table inet filter {
+	chain input {
+		tcp dport 8080 accept comment "accept Mini-SIEM HTTP/WebSocket API & HUD"
+		udp dport 5353 accept comment "accept mDNS (mini-siem.local)"
+	}
+}
